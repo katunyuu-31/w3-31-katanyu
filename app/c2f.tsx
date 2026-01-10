@@ -19,7 +19,7 @@ export default function c2f(){
 
     return(
         <View style={styles.container}>
-            <Text style={styles.mainTitle}>คำนวญ เซลเซียสเป็นฟาเรนไฮต์</Text>
+            <Text style={styles.mainTitle}>คำนวณ เซลเซียสเป็นฟาเรนไฮต์</Text>
             <Button title="กลับหน้าแรก" onPress={() =>  router.navigate('/')}/>
 
         <Text>ฟาเรนไฮต์ = {f}°F</Text>

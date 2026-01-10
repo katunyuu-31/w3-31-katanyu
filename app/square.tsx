@@ -18,7 +18,7 @@ export default function Square(){
 }
     return(
         <View style={styles.container}>
-            <Text style={styles.mainTitle}>คำนวญ พื้นที่</Text>
+            <Text style={styles.mainTitle}>คำนวณ พื้นที่</Text>
             <Button title="กลับหน้าแรก" onPress={() =>  router.navigate('/')}/>
 
         <Text>กว้าง {width} ชม. ยาว {lenght} ชม. พื้นที่ {area} ตร.ซม.</Text>
