@@ -1,27 +1,42 @@
 import { View ,Text , Button , StyleSheet , TextInput} from "react-native";
 import { useState } from "react";
+import { useRouter } from "expo-router";
 
 
 export default function Square(){
+
+    const router = useRouter()
 
     const [width, setWidth] = useState(0)
     const [lenght, setLenght] = useState(0)
     const [area, setArea] = useState(0)
 
+     function calSquare(){
+        let result = width * lenght
+        setArea(result)
+     
+}
     return(
         <View style={styles.container}>
-            <Text style={styles.mainTitle}>คำนวญพื้นที่ 4เหลี่ยม</Text>
-            <Button title="กลับหน้าแรก" />
+            <Text style={styles.mainTitle}>คำนวญ พื้นที่</Text>
+            <Button title="กลับหน้าแรก" onPress={() =>  router.navigate('/')}/>
+
+        <Text>กว้าง {width} ชม. ยาว {lenght} ชม. พื้นที่ {area} ตร.ซม.</Text>
 
             <TextInput 
             style={styles.textinput} 
-            placeholder="กรอกความกว้าา"
+            placeholder="กรอกความกว้าง"
             value={width.toString()}
             onChangeText={(w) => setWidth(Number(w))}/>
 
-            <TextInput style={styles.textinput} placeholder="กรอกความยาว"/>
+            <TextInput 
+            value={lenght.toString()} 
+            onChangeText={(l) => setLenght(Number(l))}
+            style={styles.textinput}
+            placeholder="กรอกความยาว"
+            />
 
-            <button title = "คำนวณ"/>
+            <Button title = "คำนวณ" onPress={()=> calSquare()}/>
         </View>
 
     )
@@ -30,7 +45,7 @@ export default function Square(){
 const styles = StyleSheet.create({
     container:{
         flex: 1,
-        backgroundColor:"Green",
+        backgroundColor:"skyblue",
         justifyContent:"center",
         alignItems:"center",
         gap:10
